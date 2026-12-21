@@ -1,0 +1,205 @@
+{
+  "description": "Preset CelHub otimizado para LG K500 (Android 6.0.1) + Audio Deck + OpenUltron + 6 regras",
+  "display": {
+    "noShadows": true,
+    "idleDimMin": 0,
+    "followComputerLock": false,
+    "wakeOnUnlock": false,
+    "nightWhenUnreachable": false,
+    "ringPages": true,
+    "standby": "data",
+    "standbyGraceSec": 20,
+    "keepAwake": true,
+    "openOnConnect": true
+  },
+  "windowsSession": {
+    "follow": false
+  },
+  "charge": {
+    "reminders": true,
+    "min": 40,
+    "max": 80
+  },
+  "libreHardwareMonitorPort": 8085,
+  "nvidiaSmi": true,
+  "antigravity": {
+    "sessions": true,
+    "shareSessionTitles": true
+  },
+  "claude": {
+    "phoneApprovals": true,
+    "shareSessionTitles": true,
+    "answerQuestions": true
+  },
+  "pages": [
+    {
+      "id": "audio-deck",
+      "title": "Audio Deck",
+      "icon": "🎛️",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "audio-mixer-1",
+          "type": "audio-mixer",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 6
+        },
+        {
+          "id": "mic-1",
+          "type": "microphone",
+          "x": 6,
+          "y": 0,
+          "w": 6,
+          "h": 3
+        },
+        {
+          "id": "media-remote-1",
+          "type": "media-remote",
+          "x": 6,
+          "y": 3,
+          "w": 6,
+          "h": 3
+        }
+      ]
+    },
+    {
+      "id": "openultron",
+      "title": "OpenUltron",
+      "icon": "🚀",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "ou-status",
+          "type": "push",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "options": {
+            "key": "openultron_status",
+            "title": "OpenUltron"
+          }
+        },
+        {
+          "id": "ou-task",
+          "type": "push",
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "options": {
+            "key": "openultron_task",
+            "title": "Tarefa Ativa"
+          }
+        },
+        {
+          "id": "ou-progress",
+          "type": "push",
+          "x": 8,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "options": {
+            "key": "openultron_progress",
+            "title": "Progresso",
+            "style": "gauge",
+            "unit": "%"
+          }
+        },
+        {
+          "id": "ou-rules",
+          "type": "rules",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 4
+        },
+        {
+          "id": "ou-onair",
+          "type": "onair",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "id": "ou-inbox",
+          "type": "inbox",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "h": 2
+        },
+        {
+          "id": "ou-bats",
+          "type": "batteries",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "h": 2
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule-ai-waiting",
+      "name": "IA aguardando -> Sessions",
+      "enabled": true,
+      "when": "session-waiting",
+      "then": "goto",
+      "page": "work",
+      "whileActive": true,
+      "priority": 8
+    },
+    {
+      "id": "rule-mic-deck",
+      "name": "Microfone em uso -> Audio Deck",
+      "enabled": true,
+      "when": "mic-in-use",
+      "then": "goto",
+      "page": "audio-deck",
+      "whileActive": true,
+      "priority": 8
+    },
+    {
+      "id": "rule-music-auto",
+      "name": "Musica tocando -> Music",
+      "enabled": true,
+      "when": "media-playing",
+      "then": "goto",
+      "page": "music",
+      "whileActive": true,
+      "priority": 2
+    },
+    {
+      "id": "rule-lg-temp",
+      "name": "Bateria celular quente (>=40C)",
+      "enabled": true,
+      "when": "phone-battery-temp-above",
+      "value": 40,
+      "then": "notify",
+      "text": "Bateria do celular em {detail} - desconecte o USB",
+      "level": "warn",
+      "whileActive": false,
+      "cooldownMin": 15
+    },
+    {
+      "id": "rule-cpu-temp",
+      "name": "CPU quente (>=85C)",
+      "enabled": true,
+      "when": "cpu-temp-above",
+      "value": 85,
+      "then": "notify",
+      "text": "Temperatura da CPU alta: {detail}",
+      "level": "warn",
+      "whileActive": false,
+      "cooldownMin": 10
+    }
+  ],
+  "night": {
+    "enabled": false
+  }
+}
