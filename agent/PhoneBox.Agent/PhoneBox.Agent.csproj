@@ -11,8 +11,9 @@
     <AssemblyName>PhoneBoxAgent</AssemblyName>
     <RootNamespace>PhoneBox.Agent</RootNamespace>
     <Product>CelHub</Product>
+    <Authors>Roberto Félix Vieira</Authors>
     <Company>CelHub</Company>
-    <Description>CelHub desktop agent: feeds the CelHub Android desk panel over USB or Wi-Fi (derived from PhoneBox).</Description>
+    <Description>CelHub desktop agent: feeds the CelHub Android desk panel over USB or Wi-Fi. Developed by Roberto Félix Vieira.</Description>
     <Version>0.11.7</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <!-- a background app on a desktop: the Web SDK's server GC keeps a heap per core, gigabytes on a 10-core Mac (#1048) -->

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Restaura o PhoneBox a partir de E:\LGK500(phonebox) apos formatar o Windows.
+  Restaura o CelHub a partir de E:\LGK500(phonebox) apos formatar o Windows.
   Recria as junctions em %LOCALAPPDATA%\PhoneBox e %APPDATA%\PhoneBox,
   adiciona platform-tools (adb) e tools\gh\bin (GitHub CLI) ao PATH do usuario,
   recria os atalhos e inicia o agente.
@@ -36,7 +36,7 @@ function Set-Junction([string]$LinkPath, [string]$TargetPath) {
     Write-Host "OK  $LinkPath -> $TargetPath" -ForegroundColor Green
 }
 
-Write-Host "`nRestaurando PhoneBox a partir de $Root ..." -ForegroundColor Cyan
+Write-Host "`nRestaurando CelHub a partir de $Root ..." -ForegroundColor Cyan
 
 Get-Process PhoneBoxAgent -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Milliseconds 500
@@ -75,4 +75,4 @@ foreach ($folder in @($programs, $startup)) {
 }
 
 Start-Process -FilePath $AgentExe -WorkingDirectory $AppDir
-Write-Host "`nPhoneBox iniciado! Editor disponivel em http://127.0.0.1:8765" -ForegroundColor Cyan
+Write-Host "`nCelHub iniciado! Editor disponivel em http://127.0.0.1:8765" -ForegroundColor Cyan

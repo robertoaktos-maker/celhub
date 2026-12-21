@@ -1,8 +1,8 @@
 # CelHub
 
-**CelHub** transforma um celular Android antigo (testado em produção no **LG K500 / Android 6.0.1**) em um **painel de mesa local-first, monitor de hardware, Control Deck touch e central de automação/IA** para Windows, Linux e macOS — **sem nuvem, sem conta, sem root e sem telemetria**.
+**Desenvolvido por Roberto Félix Vieira**
 
-> Baseado no projeto open-source [ersinkoc/phonebox](https://github.com/ersinkoc/phonebox), distribuído sob a [Licença MIT](LICENSE).
+**CelHub** transforma um celular Android antigo (testado em produção no **LG K500 / Android 6.0.1**) em um **painel de mesa local-first, monitor de hardware, Control Deck touch e central de automação/IA** para Windows, Linux e macOS — **sem nuvem, sem conta, sem root e sem telemetria**.
 
 ---
 
@@ -12,21 +12,22 @@
 * **Grid Flexível `12×6`:** mais de 160 widgets, 35+ templates e editor visual no navegador (`http://127.0.0.1:8765`).
 * **Control Deck:** mixer de volume por aplicativo, botão de microfone em 1 toque, controle de mídia, macros e atalhos.
 * **Central de Agentes de IA:** acompanha sessões, cotas e aprovações (`Allow` / `Deny`) de ferramentas como **Antigravity**, **Claude Code**, **Codex** e **OpenCode**.
-* **Motor de Regras (`Rules Engine`):** troca automática de página quando uma IA aguarda aprovação, o microfone entra em uso, música começa a tocar, o PC fica ocioso ou a temperatura sobe.
+* **Motor de Regras (`Rules Engine`):** troca automática de página quando uma IA aguarda aprovação, o microfone entra em uso, música começa a tocar ou a temperatura sobe.
+* **Standby Inteligente:** tela sempre acesa enquanto o computador está ligado e apagamento automático ao desligar o PC.
 * **Webhooks Locais:** `/api/push/<chave>`, `/api/notify` e `/api/goto/<página>` para integrar seus scripts e projetos em segundos.
 
 ---
 
-## Diferenciais do CelHub (`celhub-kit/`)
+## CelHub Kit (`celhub-kit/`)
 
-Além do agente desktop (`.NET 10`) e do app Android (`Kotlin + WebView`), este repositório inclui o **`celhub-kit/`**, pronto para uso real em hardware antigo e instalações portáteis fora do disco `C:`:
+O diretório **`celhub-kit/`** reúne automações prontas para hardware antigo e instalações portáteis fora do disco `C:`:
 
 | Pasta / Arquivo | O que faz |
 |---|---|
-| `celhub-kit/presets/celhub-lgk500-preset.json` | Preset otimizado para celulares antigos (`noShadows`, `idleDimMin`, acompanhamento de bloqueio do Windows, lembretes de carga 40–80%, páginas **Audio Deck** e **OpenUltron** + 6 regras automáticas). |
+| `celhub-kit/presets/celhub-lgk500-preset.json` | Preset otimizado para celulares antigos (`noShadows`, tela sempre acesa com PC ligado + standby ao desligar, lembretes de carga 40–80%, páginas **Audio Deck** e **OpenUltron** + regras automáticas). |
 | `celhub-kit/scripts/aplicar-preset-celhub.py` | Aplica o preset completo via API local (`PUT /api/settings`) com validação em tempo real. |
 | `celhub-kit/scripts/instalar-no-lgk500.ps1` / `.bat` | Instala em 1 clique o **Android System WebView 106.0.5249.126 (`armeabi-v7a`)** + APK do CelHub + otimizações (brilho 45%, Não Perturbe, animações `0.5x`) via ADB. |
-| `celhub-kit/scripts/restaurar-apos-formatar.ps1` / `.bat` | Restauração pós-formatação do Windows: recria junctions (`%LOCALAPPDATA%` e `%APPDATA%`), adiciona `platform-tools` ao `PATH`, recria atalhos e sobe o agente a partir de outro disco (ex.: `E:`). |
+| `celhub-kit/scripts/restaurar-apos-formatar.ps1` / `.bat` | Restauração pós-formatação do Windows: recria junctions, adiciona `platform-tools` (`adb`) e `gh` ao `PATH`, recria atalhos e sobe o agente a partir de outro disco (ex.: `E:`). |
 | `celhub-kit/sensors/LibreHardwareMonitor.config` | Configuração pronta do **LibreHardwareMonitor** em `127.0.0.1:8085` (minimizado na bandeja) para leitura de temperaturas de CPU/GPU e ventoinhas. |
 | `celhub-kit/sdk/celhub_client.py` & `celhub-push.ps1` | Clientes leves (zero dependências) em Python e PowerShell para enviar métricas, barras de progresso e alertas para o painel. |
 
@@ -73,6 +74,7 @@ celhub/
 
 ---
 
-## Créditos e Licença
+## Autor e Licença
 
-Este projeto é derivado do **[PhoneBox](https://github.com/ersinkoc/phonebox)** criado por **Ersin KOÇ**, mantido sob a **Licença MIT**. Consulte o arquivo [LICENSE](LICENSE) para os termos completos.
+**Desenvolvido por Roberto Félix Vieira**  
+Distribuído sob a **Licença MIT** — consulte o arquivo [LICENSE](LICENSE) para os termos completos e avisos de copyright.

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Instala o WebView 106.0.5249.126 (Android 6.0+) e o PhoneBox APK no LG K500
+  Instala o WebView 106.0.5249.126 (Android 6.0+) e o APK do CelHub no LG K500
   via ADB usando os backups locais em E:\LGK500(phonebox)\apks\.
 #>
 $ErrorActionPreference = 'Stop'
@@ -38,6 +38,6 @@ if ($PhoneBoxApk) {
 Write-Host "`nAplicando otimizacoes de painel (brilho 45%, Nao Perturbe, animacoes 0.5x) ..." -ForegroundColor Cyan
 & $Adb -s $serial shell "settings put system screen_brightness_mode 0; settings put system screen_brightness 115; settings put global zen_mode 1; settings put global window_animation_scale 0.5; settings put global transition_animation_scale 0.5; settings put global animator_duration_scale 0.5"
 
-Write-Host "`nAbrindo PhoneBox no celular ..." -ForegroundColor Cyan
+Write-Host "`nAbrindo CelHub no celular ..." -ForegroundColor Cyan
 & $Adb -s $serial shell am start -n net.oxog.phonebox.deskpanel/.MainActivity
 Write-Host "`nConcluido!" -ForegroundColor Green
